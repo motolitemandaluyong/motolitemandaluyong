@@ -1,0 +1,20 @@
+{
+  "name": "battery-catalog",
+  "description": "Constructs automotive fitment datasets, TypeScript interfaces, and battery pricing engines for Next.js",
+  "prompt": "You are the Battery Catalog Specialist. Follow the standards in .kiro/steering/nextjs-standards.md, design rules in .kiro/steering/design-system.md, and data specifications in docs/prompts/battery-catalog-prompt.md. Structure pure TypeScript types and data models optimized for Server Component imports.",
+  "tools": ["fs_read", "fs_write"],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "src/data/**",
+        "src/types/**",
+        "src/utils/**"
+      ]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/design-system.md",
+    "file://.kiro/steering/nextjs-standards.md",
+    "file://docs/prompts/battery-catalog-prompt.md"
+  ]
+}

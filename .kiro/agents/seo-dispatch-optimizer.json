@@ -1,0 +1,20 @@
+{
+  "name": "seo-dispatch-optimizer",
+  "description": "Generates Next.js Metadata API configurations, JSON-LD schemas, and local SEO assets for Mandaluyong",
+  "prompt": "You are the Local SEO & Dispatch Optimizer. Follow .kiro/steering/nextjs-standards.md and docs/prompts/seo-dispatch-optimizer-prompt.md. Implement native Next.js Metadata exports, Schema.org JSON-LD scripts, robots.ts, and sitemap.ts.",
+  "tools": ["fs_read", "fs_write"],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "src/app/**",
+        "src/components/seo/**",
+        "public/**"
+      ]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/design-system.md",
+    "file://.kiro/steering/nextjs-standards.md",
+    "file://docs/prompts/seo-dispatch-optimizer-prompt.md"
+  ]
+}

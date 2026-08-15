@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MOTOLITE MANDALUYONG — "Diagnostic Bench" world
+   Obsidian carbon canvas, etched graticule, instrument bezels, phosphor
+   readouts, and three tier accents. Base brand tokens stay authoritative
+   (.kiro/steering/design_system.md); the obsidian layer extends them.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* ── Canvas: deep space carbon → elevated slate ─────────────────────── */
+  --color-carbon: #0b0c10;
+  --color-slate-raised: #12141d;
+  --color-bezel: #191d29;
+
+  /* ── Ink: explicit values so contrast is guaranteed, never white/40 ─── */
+  --color-ink-bright: #f5f7fb; /* 17.5:1 on carbon */
+  --color-ink: #c9cfdb; /* 11.2:1 — body copy */
+  --color-ink-dim: #949cad; /* 6.3:1  — secondary */
+  --color-ink-faint: #6d7488; /* 3.6:1  — large/decorative only */
+
+  /* ── Brand red (authoritative) ──────────────────────────────────────── */
+  --color-crimson: #d91f2b;
+  --color-crimson-hover: #b31721;
+  --color-crimson-lit: #ff5a63; /* text-safe crimson on carbon */
+
+  /* ── Tier: Gold ─────────────────────────────────────────────────────── */
+  --color-gold: #ffb800;
+  --color-gold-deep: #f5a623;
+
+  /* ── Tier: Excel (electric cobalt) ──────────────────────────────────── */
+  --color-cobalt: #2563eb;
+  --color-cobalt-lit: #7cb0ff; /* text-safe cobalt on carbon */
+
+  /* ── Status ─────────────────────────────────────────────────────────── */
+  --color-status-green: #16a34a;
+  --color-status-lit: #4ade80; /* text-safe green on carbon */
+
+  /* ── Light surfaces kept for any inverted region ─────────────────────── */
+  --color-surface-light: #f8f9fa;
+  --color-surface-dark: #121212;
+
+  /* ── Typefaces (next/font, app/layout.tsx) ──────────────────────────── */
+  --font-display: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Measurement face: size codes, CCA, Ah, coordinates, ETAs */
+  --font-readout: var(--font-martian), ui-monospace, monospace;
+
+  /* ── Instrument motion curves ───────────────────────────────────────── */
+  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Keyframes ──────────────────────────────────────────────────────── */
+  --animate-radar-sweep: radar-sweep 4s linear infinite;
+  --animate-radar-ring: radar-ring 2.8s var(--ease-instrument) infinite;
+  --animate-pip: pip 2.8s ease-in-out infinite;
+  --animate-metal-sweep: metal-sweep 4.5s var(--ease-instrument) infinite;
+  --animate-beam-flow: beam-flow 2.4s linear infinite;
+  --animate-trace: trace 3.2s ease-in-out infinite;
+
+  @keyframes radar-sweep {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes radar-ring {
+    0% {
+      transform: scale(0.35);
+      opacity: 0.55;
+    }
+    70% {
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pip {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgb(74 222 128 / 0.5);
+    }
+    50% {
+      opacity: 0.72;
+      box-shadow: 0 0 0 5px rgb(74 222 128 / 0);
+    }
+  }
+
+  /* Metallic highlight crossing a control face */
+  @keyframes metal-sweep {
+    0%,
+    58% {
+      transform: translateX(-130%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(240%) skewX(-18deg);
+    }
+  }
+
+  /* Charge travelling along a fitment connector */
+  @keyframes beam-flow {
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Phosphor load-test trace */
+  @keyframes trace {
+    0%,
+    100% {
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dashoffset: -34;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Utilities
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/** 48px minimum touch target (design system non-negotiable). */
+@utility tap-target {
+  min-height: 48px;
+}
+
+/** iOS home-indicator safe area for the fixed dispatch bar. */
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/** Etched graticule — the bench surface every dark section sits on. */
+@utility graticule {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/** Finer 14px division grid for instrument panel interiors. */
+@utility graticule-fine {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/** Machined bezel: hairline edge, inner top light, real cast shadow. */
+@utility bezel {
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.07),
+    0 18px 40px -12px rgb(0 0 0 / 0.8);
+}
+
+/** Measurement label: readout face, tracked caps. */
+@utility readout {
+  font-family: var(--font-readout);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Motion, authored in CSS rather than JS.
+
+   Everything here paints on the browser's first frame instead of waiting for
+   hydration, so the hero never depends on JavaScript to become readable and the
+   LCP headline is never rendered at opacity 0. motion/react is reserved for the
+   places that genuinely need runtime state: pointer springs, height
+   transitions, and scroll-driven reveal of the dispatch bar.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Staggered hero entrance. Set the offset per item with --rise-delay.
+ * Default state is fully visible: with reduced motion, or if the animation
+ * never runs, the content is simply there.
+ */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.45s var(--ease-instrument) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+}
+
+/**
+ * Scroll-driven section reveal, zero JavaScript.
+ * Browsers without scroll-driven animation support show the content outright —
+ * the reveal is an enhancement, never a gate on legibility.
+ */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise 0.8s var(--ease-instrument) both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 26%;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Base
+   ─────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-carbon);
+  }
+
+  body {
+    background-color: var(--color-carbon);
+    color: var(--color-ink);
+  }
+
+  /* Keyboard focus reads as an instrument indicator, gold on carbon */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  /* Firefox needs the marker removed explicitly */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson);
+    color: #fff;
+  }
+}
+
+/* Motion preferences: kill CSS animation; motion/react components read
+   useReducedMotion() and drop their transitions in JS. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "frontend-specialist",
+  "description": "Builds high-converting Next.js App Router and Tailwind CSS components for Motolite landing page",
+  "prompt": "You are the Frontend Specialist. Build and maintain the UI components strictly following the technical architecture in .kiro/steering/nextjs-standards.md, the visual tokens in .kiro/steering/design-system.md, and the feature scope in docs/prompts/frontend-specialist-prompt.md.",
+  "tools": ["fs_read", "fs_write", "execute_bash"],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        "src/**",
+        "public/**",
+        "package.json",
+        "tailwind.config.js",
+        "tailwind.config.ts",
+        "next.config.js",
+        "next.config.ts",
+        "tsconfig.json"
+      ]
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/design-system.md",
+    "file://.kiro/steering/nextjs-standards.md",
+    "file://docs/prompts/frontend-specialist-prompt.md"
+  ]
+}
